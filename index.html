@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>리약사 - 나의 맞춤형 AI 약사</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- html2pdf.js library for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 id="app-title">리약사 - 나의 맞춤형 AI 약사</h1>
+                <p id="app-subtitle">전 연령층을 위한 맞춤형 영양제 및 약물 분석 서비스</p>
+            </div>
+            <div class="lang-selector">
+                <select id="lang-select">
+                    <option value="ko">한국어</option>
+                    <option value="en">English</option>
+                    <option value="ja">日本語</option>
+                    <option value="zh">中文</option>
+                    <option value="vi">Tiếng Việt</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="input-section">
+            <div class="form-group">
+                <label for="symptoms" id="label-symptoms">현재 증상 또는 목표</label>
+                <input type="text" id="symptoms" placeholder="예: 피로 회복, 눈 건조, 다이어트 등">
+            </div>
+            <div class="form-group">
+                <label for="meds" id="label-meds">복용 중인 처방약</label>
+                <input type="text" id="meds" placeholder="예: 혈압약, 당뇨약 (쉼표로 구분)">
+            </div>
+            <div class="form-group">
+                <label for="supps" id="label-supps">복용 중인/예정인 영양제</label>
+                <input type="text" id="supps" placeholder="예: 비타민C, 오메가3, 유산균 (쉼표로 구분)">
+            </div>
+            <button id="analyze-btn">분석하기</button>
+        </section>
+
+        <section id="loading-area" class="hidden">
+            <div class="loader-container">
+                <div class="loader"></div>
+                <p id="loading-text">리약사가 성분과 기전을 분석하고 있습니다...</p>
+            </div>
+        </section>
+
+        <section id="result-area" class="hidden">
+            <div id="report-content">
+                <!-- Result will be rendered here -->
+            </div>
+            <button id="download-btn" class="secondary-btn">PDF 보고서 다운로드</button>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p id="api-status">API 연결 확인 중...</p>
+            <p>&copy; 2026 Lee Pharm. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
